@@ -11,9 +11,11 @@ main() {
   dest=${PERCH_DIR:-/Applications}
   [ -w "$dest" ] || fail "can't write to $dest. Use an administrator account."
   tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
+  # Gives up on a stalled connection and tries again, instead of hanging.
+  get() { curl -fL --connect-timeout 20 --speed-limit 1 --speed-time 30 --retry 4 --retry-all-errors "$@"; }
   echo "Downloading Perch..."
-  curl -fsSL "$url/Perch.zip" -o "$tmp/Perch.zip" || fail "download failed."
-  curl -fsSL "$url/SHA256SUMS.txt" -o "$tmp/sums" || fail "download failed."
+  get -# "$url/Perch.zip" -o "$tmp/Perch.zip" || fail "download failed."
+  get -sS "$url/SHA256SUMS.txt" -o "$tmp/sums" || fail "download failed."
   (cd "$tmp" && grep ' Perch.zip$' sums | shasum -a 256 -c - >/dev/null) || fail "the download is damaged. Try again."
   ditto -x -k "$tmp/Perch.zip" "$tmp/app"
   codesign --verify --deep --strict "$tmp/app/Perch.app" || fail "the app is damaged. Try again."
