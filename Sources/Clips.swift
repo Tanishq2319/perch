@@ -127,6 +127,10 @@ final class Answers: ObservableObject {
 }
 struct AnswerTab: View {
     @ObservedObject var answers: Answers
+    /// Makes the sources of a web search clickable.
+    private var linked: AttributedString {
+        (try? AttributedString(markdown: answers.text, options: .init(interpretedSyntax: .inlineOnlyPreservingWhitespace))) ?? AttributedString(answers.text)
+    }
     var body: some View {
         VStack(alignment: .leading, spacing: 7) {
             HStack {
@@ -140,7 +144,7 @@ struct AnswerTab: View {
             if answers.busy {
                 HStack(spacing: 10) { Spark().frame(width: 20, height: 20); Text("Thinking…").foregroundStyle(.secondary) }.frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
-                ScrollView { Text(answers.text).font(.system(size: 13.5)).textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading) }
+                ScrollView { Text(linked).font(.system(size: 13.5)).textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading) }
             }
         }
     }

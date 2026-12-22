@@ -104,7 +104,7 @@ final class NotchModel: ObservableObject {
         Task {
             let a = await Haiku("ask-prompt", webSearch: true)?.send(q, timeout: 45)
             guard answers.question == q else { return }
-            answers.text = a ?? "Couldn’t get an answer. Check your connection and try again."
+            answers.text = a ?? Haiku.problem ?? "Couldn’t get an answer. Check your connection and try again."
             answers.busy = false
         }
     }

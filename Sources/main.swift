@@ -15,6 +15,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
         item.submenu = edit; menu.addItem(item); NSApp.mainMenu = menu
         controller.start(pin: pin)
+        if a.contains("--settings") { SettingsWindow.show(controller.model) }
         // `--claude-hook on|off` does the same as the switch in Settings, then quits.
         if let i = a.firstIndex(of: "--claude-hook"), a.indices.contains(i + 1) {
             let h = controller.model.approvals

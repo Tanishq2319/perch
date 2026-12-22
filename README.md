@@ -54,7 +54,12 @@ See every session on your Mac: working, idle or waiting for you. When Claude nee
 
 ## Install
 
-You need a MacBook with a notch and Apple silicon, on macOS 26 or later. For the Claude features you also need [Claude Code](https://claude.com/claude-code), signed in with your own account. Everything else works without it.
+You need a MacBook with a notch and Apple silicon, on macOS 26 or later. The Claude features use **your own Claude account**, in either of two ways:
+
+- **[Claude Code](https://claude.com/claude-code)**, signed in. Perch finds it by itself.
+- **A [Claude API key](https://platform.claude.com/settings/keys)**, added in Perch's Settings. Anthropic bills its use to you. If you add a key, Perch uses it instead of Claude Code.
+
+Everything else works without Claude. Session status and approvals need Claude Code.
 
 **Quickest:** paste this in Terminal. It downloads the latest release, checks it and opens it ([read the script](install.sh)). Run it again to update.
 
@@ -103,7 +108,8 @@ Turn off Claude Code approvals in Settings first, which removes the hook. Then q
 
 - Perch has no analytics, no account and no server.
 - Speech is turned into text on your Mac. The audio is not saved or uploaded.
-- The **text** of dictations, notes, questions, selected text you edit and meeting transcripts is sent to Claude through your own Claude Code login. It counts toward your plan's usage.
+- The **text** of dictations, notes, questions, selected text you edit and meeting transcripts is sent to Claude through your own Claude Code login or API key, and counts toward your usage.
+- An API key is kept in your Mac's keychain and only sent to Anthropic.
 - To set the right tone, Perch works out what kind of app you're typing in. Only a word like "chat" or "email" is sent, never the app's name or window title.
 - Session status is read from `~/.claude/sessions`. Approvals add one hook to `~/.claude/settings.json`, only when you turn them on. Perch saves a backup first, and you always click Allow or Deny yourself.
 
@@ -114,7 +120,7 @@ Perch is plain Swift, SwiftUI and AppKit, with no dependencies and no Xcode proj
 | File | What it does |
 |---|---|
 | `Notch.swift`, `Views.swift` | The panel, its shape and its tabs |
-| `Dictation.swift`, `Haiku.swift` | fn key, on-device speech, clean-up and pasting |
+| `Dictation.swift`, `Haiku.swift`, `APIKey.swift` | fn key, on-device speech, clean-up and pasting |
 | `Claude.swift`, `Approvals.swift` | Session status and permission requests |
 | `Media.swift`, `Helper/` | Now playing, for any app |
 | `Meeting.swift` | System audio and meeting notes |
