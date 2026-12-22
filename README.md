@@ -7,6 +7,7 @@ Dictation that types anywhere, Claude Code status and approvals, music, notes, f
   <img alt="macOS 26+" src="https://img.shields.io/badge/macOS-26%2B-black?logo=apple">
   <img alt="Apple silicon" src="https://img.shields.io/badge/Apple-silicon-black">
   <img alt="Swift" src="https://img.shields.io/badge/Swift-native-F05138?logo=swift&logoColor=white">
+  <a href="https://github.com/Tanishq2319/perch/releases/latest"><img alt="Download" src="https://img.shields.io/github/v/release/Tanishq2319/perch?label=download&color=brightgreen"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue"></a>
 </p>
 
@@ -53,11 +54,17 @@ See every session on your Mac: working, idle or waiting for you. When Claude nee
 
 ## Install
 
-You need:
+You need a MacBook with a notch and Apple silicon, on macOS 26 or later. For the Claude features you also need [Claude Code](https://claude.com/claude-code), signed in with your own account. Everything else works without it.
 
-- A MacBook with a notch and Apple silicon, on macOS 26 or later
-- [Xcode](https://apps.apple.com/app/xcode/id497799835) 26 or later, to build it
-- [Claude Code](https://claude.com/claude-code), signed in, for the Claude features. The rest works without it
+**Quickest:** paste this in Terminal. It downloads the latest release, checks it and opens it ([read the script](install.sh)). Run it again to update.
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/Tanishq2319/perch/main/install.sh | sh
+```
+
+**Or download it:** get [Perch.dmg](https://github.com/Tanishq2319/perch/releases/latest/download/Perch.dmg), open it and drag Perch to Applications. Perch isn't notarized by Apple yet, so macOS blocks it the first time. Try to open it once, then go to System Settings > Privacy & Security and click **Open Anyway**.
+
+**Or build it yourself** with Xcode 26 or later:
 
 ```sh
 git clone https://github.com/Tanishq2319/perch.git
@@ -65,11 +72,13 @@ cd perch
 ./build.sh --install
 ```
 
-This builds Perch, copies it to Applications and opens it. Then:
+### First steps
 
 1. Allow **Accessibility** when macOS asks. Perch needs it to notice the fn key and to paste.
 2. In System Settings > Keyboard, set **Press 🌐 key to** to **Do Nothing**, so fn doesn't also open something else.
 3. Move the pointer to the notch and click the gear for **Settings**. Add names that dictation should spell correctly, websites to watch, and turn on Claude Code approvals.
+
+After an update, macOS may ask for Accessibility again. If fn stops working, remove Perch from that list and add it back.
 
 macOS asks for the microphone, calendar, camera and system audio only when you first use something that needs them.
 
@@ -122,7 +131,7 @@ Now playing and brightness rely on private macOS frameworks, so a macOS update c
 Bug reports, ideas and pull requests are welcome. Some good places to start:
 
 - Support for Macs without a notch
-- A signed download, so nobody has to build it
+- Automatic updates
 - More coding agents next to Claude Code
 - More pets
 
