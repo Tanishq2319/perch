@@ -1,6 +1,6 @@
 #!/bin/sh
 # Checks and sets up Perch. Commands:
-#   perch.sh check            read-only report (makes one request to github.com for the latest version)
+#   perch.sh check            read-only report, no network
 #   perch.sh show words|sites
 #   perch.sh add words|sites "line" ["line" ...]
 #   perch.sh remove words|sites "line" ["line" ...]
@@ -36,10 +36,7 @@ check() {
 
   if [ -x "$BIN" ]; then
     v=$(plutil -extract CFBundleShortVersionString raw "$APP/Contents/Info.plist")
-    new=$(curl -fsS -m 10 -o /dev/null -w '%{redirect_url}' https://github.com/Tanishq2319/perch/releases/latest 2>/dev/null | sed -n 's|.*/tag/v||p' || true)
-    if [ -z "$new" ]; then row look version "$v (couldn't check for a newer one)"
-    elif [ "$v" = "$new" ]; then row ok version "$v, the latest"
-    else row look version "$v here, $new is the latest release"; fi
+    row info version "$v (newer ones: github.com/Tanishq2319/perch/releases)"
     codesign --verify --deep --strict "$APP" 2>/dev/null && row ok "app files" intact || row FIX "app files" "damaged: install again"
     running && row ok running yes || row FIX running "no: open $APP"
   else row FIX installed "not in $APP"; fi
@@ -59,6 +56,7 @@ list() { case "${1:-}" in words|sites) ;; *) fail "say words or sites";; esac; }
 
 change() { # add|remove, key, lines...
   how=$1; key=${2:-}; list "$key"; shift 2; [ $# -gt 0 ] || fail "nothing to $how"
+  [ -x "$BIN" ] || fail "Perch isn't installed."
   old=$(get "$key"); new=$old
   for line in "$@"; do
     [ -n "$line" ] || continue

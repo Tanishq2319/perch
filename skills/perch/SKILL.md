@@ -1,7 +1,7 @@
 ---
 name: perch
-description: Installs, sets up, checks and fixes Perch, the free open-source app that puts voice dictation, Claude Code approvals, files, notes and music in a MacBook's notch. Use when the user mentions Perch or the notch app, wants to dictate by holding fn, wants to approve Claude Code permission requests from the notch, wants dictation to learn names, wants website-down alerts in the notch, or says any of these stopped working.
-version: 1.0
+description: Guides installing, sets up, checks and fixes Perch, the free open-source app that puts voice dictation, Claude Code approvals, files, notes and music in a MacBook's notch. Use when the user mentions Perch or the notch app, wants to dictate by holding fn, wants to approve Claude Code permission requests from the notch, wants dictation to learn names, wants website-down alerts in the notch, or says any of these stopped working.
+version: 1.1
 license: MIT
 compatibility: macOS 26 or later on a MacBook with a notch and Apple silicon. Needs a terminal.
 ---
@@ -22,24 +22,29 @@ It changes nothing. `FIX` must be fixed, `look` may need attention, `ok` and `in
 
 ## Install or update
 
+This skill doesn't download or install anything. The user installs the app, and you check the result.
+
 1. If the chip or macOS row says `FIX`, stop. Perch won't run on this Mac.
-2. Tell the user what will happen: the installer downloads the latest release from GitHub, checks its checksum and signature, replaces `/Applications/Perch.app` and opens it. Perch isn't notarized by Apple. Wait for a yes.
-3. Download the installer, read it, then run it:
+2. Ask the user to download `Perch.dmg` for version 1.1 from its release page: https://github.com/Tanishq2319/perch/releases/tag/v1.1
+3. Before they open it, check the file they downloaded (change the path if it's somewhere else):
 
 ```sh
-d=$(mktemp -d) && curl -fsSL https://raw.githubusercontent.com/Tanishq2319/perch/main/install.sh -o "$d/install.sh" && cat "$d/install.sh"
-sh "$d/install.sh"
+shasum -a 256 ~/Downloads/Perch.dmg
 ```
 
-If your shell doesn't keep variables between commands, use the folder's real path in the second line. If the script does anything beyond step 2, don't run it, and tell the user.
+It must be exactly `26c51602e8497defce9d18d8af20f404aadd846c5fdaba848975c47709cb1b4f`. If it isn't, tell the user not to open it. This checksum is only for version 1.1. For a later release, compare with `SHA256SUMS.txt` on that release's page.
 
 4. Walk the user through what only they can do:
+   - Quit Perch first if an older version is running. Open the DMG and drag Perch to Applications.
+   - Open Perch. It isn't notarized by Apple, so macOS blocks it the first time. If they're happy to go on, they click **Open Anyway** in System Settings > Privacy & Security.
    - Allow **Accessibility** when macOS asks. Perch needs it to notice fn and to paste.
    - System Settings > Keyboard > "Press globe key to" > **Do Nothing**.
    - Click in any text field, hold **fn**, speak, let go. Allow the microphone.
 5. Run the check again and ask whether their words appeared.
 
 ## Set up
+
+Perch must be installed first. If the check says `FIX installed`, go back to the install steps.
 
 | The user wants | Do this |
 |---|---|

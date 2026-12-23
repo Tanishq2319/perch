@@ -13,8 +13,8 @@ Run `scripts/perch.sh check` first. Fix every `FIX` row before trying anything h
 | Names are misspelled | Dictation doesn't know them | `scripts/perch.sh add words "Name"`. |
 | Requests don't show in the notch | Approvals are off, or that session started before they were turned on | `scripts/perch.sh approvals on` with the user's consent, then start a new Claude Code session. |
 | A question from Claude isn't in the notch | By design. Multiple-choice questions and plan approvals need more than yes or no | Answer in the terminal. |
-| macOS says the app can't be opened | Downloaded from the DMG; Perch isn't notarized by Apple | The user decides: Privacy & Security > Open Anyway. Don't remove the quarantine flag for them. |
-| A site is reported down when it's up | It answered with a 5xx error or not at all, twice in a row, 2 minutes apart | `curl -I` the address to see what it returns. |
+| macOS says the app can't be opened | Perch isn't notarized by Apple | The user decides: Privacy & Security > Open Anyway. Don't remove the quarantine flag for them. |
+| A site is reported down when it's up | It answered with a 5xx error or not at all, twice in a row, 2 minutes apart | Ask the user to open the address in a browser. If it loads there, the outage was short, or the site treats automatic checks differently. |
 | No failed-deploy alerts | The Vercel CLI isn't installed or signed in | `vercel whoami`. |
 | Now playing or brightness stopped after a macOS update | They use private macOS frameworks | Update Perch. If it persists, open an issue on its GitHub page. |
 
