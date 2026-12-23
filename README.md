@@ -77,6 +77,8 @@ cd perch
 ./build.sh --install
 ```
 
+**Or let your AI agent do it:** the [Perch skill](skills/perch) teaches Claude Code and other agents to install, set up and fix Perch. Copy `skills/perch` into `~/.claude/skills`, then ask "set up Perch".
+
 ### First steps
 
 1. Allow **Accessibility** when macOS asks. Perch needs it to notice the fn key and to paste.
